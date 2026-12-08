@@ -49,14 +49,19 @@ const relatedAll = s.slug === 'end-to-end-deployment' ? related : [...related.fi
     <div class="sh"><div><p class="mono ash">What we build</p><Rise lines={[s.capsHeading]} id="caps-h" /></div><p data-fade>{s.capsIntro}</p></div>
     {s.scopePending && <p class="scope"><Placeholder text={s.slug === 'marketing' ? PLACEHOLDERS.scopeMarketing : PLACEHOLDERS.scopeAcquisition} /></p>}
     <ul class="caps">
-      {s.caps.map((c, i) => (
+      {s.caps.map((c, i) => {
+        const hasTags = Boolean(c.scopePending || c.stack?.trim() || c.src);
+        return (
         <li class="cap" data-fade>
           <span class="ix">0{i + 1}</span>
           <h3>{c.title}</h3>
           <p>{c.body}</p>
-          <span class="s">{c.scopePending ? <Placeholder text="scope" /> : c.stack} {c.src && <Src src={c.src} />}</span>
+          {hasTags && (
+            <span class="s">{c.scopePending ? <Placeholder text="scope" /> : c.stack} {c.src && <Src src={c.src} />}</span>
+          )}
         </li>
-      ))}
+        );
+      })}
     </ul>
   </section>
 
