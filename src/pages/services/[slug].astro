@@ -78,7 +78,7 @@ const relatedAll = s.slug === 'end-to-end-deployment' ? related : [...related.fi
   )}
 
   <section class="sec" aria-labelledby="steps-h">
-    <div class="sh"><div><p class="mono ash">How a {s.name === 'IT' || s.name === 'ML' ? s.name : s.name.toLowerCase()} project runs</p><Rise lines={s.stepsHeading} id="steps-h" /></div><p data-fade>{s.stepsIntro}</p></div>
+    <div class="sh"><div><p class="mono ash">How an engagement runs</p><Rise lines={s.stepsHeading} id="steps-h" /></div><p data-fade>{s.stepsIntro}</p></div>
     <ProcessPipe steps={s.steps} />
   </section>
 

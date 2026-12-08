@@ -121,7 +121,7 @@ export const SERVICES: Service[] = [
     caps: [
       { title: 'Models', body: 'Classification, prediction and deep learning models trained for one clear task.', stack: 'Python · deep learning' },
       { title: 'Data pipelines', body: 'Data collected, cleaned and versioned so a model can be retrained without guesswork.', stack: 'Python · SQL · MySQL · SQL Server' },
-      { title: 'Evaluation', body: 'Test sets built from real examples, so everyone can see how well a model actually performs.', stack: 'evaluation sets · CI' },
+      { title: 'Evaluation', body: 'Test sets built from real examples, so everyone can see how well a model actually performs.', stack: '' },
       { title: 'Language & text', body: 'NLP for sorting, tagging and extracting information from text.', stack: 'NLP · AI/ML integration', src: 'CV' },
     ],
     principles: [P.minutes, P.agreed, P.handover],
@@ -162,7 +162,7 @@ export const SERVICES: Service[] = [
     capsIntro: 'Each one is built inside your product and data, not as a demo on the side.',
     caps: [
       { title: 'LLM assistants', body: 'Assistants for staff or customers that work inside the tools you already use, with clear limits on what they may do.', stack: 'LLMs · Node.js · Python' },
-      { title: 'Retrieval with sources', body: 'RAG over your documents and databases. Every answer links to the passage it came from.', stack: 'RAG · embeddings · vector search' },
+      { title: 'Retrieval with sources', body: 'RAG over your documents and databases. Every answer links to the passage it came from.', stack: 'RAG' },
       { title: 'AI inside existing products', body: 'Summaries, classification and drafting added to web and mobile apps through the same API and login.', stack: 'AI/ML integration · REST APIs' },
       { title: 'Speech & translation', body: 'Speech-to-text and translation pipelines, from transcription to translated output.', stack: 'faster-whisper · NLLB', src: 'Repo' },
     ],
@@ -338,7 +338,7 @@ export const SERVICES: Service[] = [
     caps: [
       { title: 'Releases', body: 'Web deploys and app-store releases through one repeatable pipeline.', stack: 'CI/CD · Jenkins · Docker', src: 'CV' },
       { title: 'Hosting & domains', body: 'Hosting, domains and deployment issues handled by the team that built the product.', stack: 'hosting · domains', src: 'LinkedIn' },
-      { title: 'Monitoring', body: 'Errors, uptime and performance watched after launch, not just on launch day.', stack: 'logs · alerts · uptime' },
+      { title: 'Monitoring', body: 'Errors, uptime and performance watched after launch, not just on launch day.', stack: '' },
       { title: 'Support & handover', body: 'Fixes and the next release, or documentation and a walkthrough so your team can run it.', stack: 'documentation · walkthrough', src: 'Site' },
     ],
     principles: [P.sameTeam, P.oneCalendar, P.handover],

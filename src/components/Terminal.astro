@@ -16,9 +16,28 @@ const html = lines
 ---
 <figure class:list={['term', size === 'sm' && 'sm']} data-term>
   <div class="bar3" aria-hidden="true"><i></i><i></i><i></i><span class="mono ash">{title}</span>{status && <span class="mono sig status">{status}</span>}</div>
-  <pre tabindex="0" aria-label={label}><Fragment set:html={html} />{cursor && <Fragment set:html={'\n<span class="ln cmd last"><span class="sig" aria-hidden="true">$</span> <span class="cur" aria-hidden="true"></span></span>'} />}</pre>
+  <div class="term-scroll">
+    <pre role="region" tabindex="0" aria-label={label}><Fragment set:html={html} />{cursor && <Fragment set:html={'\n<span class="ln cmd last"><span class="sig" aria-hidden="true">$</span> <span class="cur" aria-hidden="true"></span></span>'} />}</pre>
+  </div>
 </figure>
 <style>
+  .term-scroll {
+    position: relative;
+    overflow: hidden;
+  }
+  .term-scroll::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 28px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #0d0e0d 85%);
+  }
+  .term-scroll:focus-within::after {
+    opacity: 0.35;
+  }
   .status { margin-left: auto !important; font-size: 10px; }
   @media (max-width: 640px) { .status { margin-left: 0 !important; width: 100%; } }
 </style>
