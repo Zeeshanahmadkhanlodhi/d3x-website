@@ -1,0 +1,26 @@
+---
+import { Picture } from 'astro:assets';
+import { IMAGES, ALTS } from '../lib/images';
+import type { ImageKey } from '../data/services';
+interface Props {
+  name: ImageKey; class?: string; sizes: string; widths?: number[]; priority?: boolean;
+  position?: string; parallax?: boolean; alt?: string;
+}
+const { name, class: cls, sizes, widths = [480, 768, 1080, 1280], priority = false, position, parallax = false, alt } = Astro.props;
+const src = IMAGES[name];
+const w = widths.filter((x) => x <= src.width);
+---
+<Picture
+  src={src}
+  alt={alt ?? ALTS[name]}
+  formats={['webp']}
+  widths={w.length ? w : [src.width]}
+  sizes={sizes}
+  class={cls}
+  style={position ? `object-position:${position}` : undefined}
+  loading={priority ? 'eager' : 'lazy'}
+  decoding={priority ? 'sync' : 'async'}
+  fetchpriority={priority ? 'high' : 'auto'}
+  data-parallax={parallax ? '' : undefined}
+  quality={72}
+/>

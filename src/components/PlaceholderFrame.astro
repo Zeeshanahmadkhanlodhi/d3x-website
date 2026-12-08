@@ -1,0 +1,9 @@
+---
+/** Block placeholder (screenshots, portrait, embeds). */
+interface Props { text: string; label?: string; class?: string; style?: string }
+const { text, label = 'Placeholder', class: cls = '', style } = Astro.props;
+---
+<div class:list={['resframe', cls]} style={style} role="note">
+  <span class="mono">{label}</span>
+  <span>{text}</span>
+</div>

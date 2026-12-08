@@ -1,0 +1,50 @@
+---
+/** EMR proof card. Generic and labelled: no repo names, repo trees or internal stack details. */
+import Terminal from './Terminal.astro';
+import PlaceholderFrame from './PlaceholderFrame.astro';
+import Placeholder from './Placeholder.astro';
+import { PLACEHOLDERS } from '../data/site';
+import { url } from '../lib/url';
+interface Props { heading?: 'h2' | 'h3'; link?: boolean }
+const { heading: H = 'h3', link = true } = Astro.props;
+const ph = (t: string) => `<span class="res"><span class="k">Placeholder · </span>${t}</span>`;
+---
+<article class="card emr">
+  <p class="mono sig">Case study · Healthcare</p>
+  <H class="ct">AdventEHR — the advanced EMR</H>
+  <div class="facts">
+    <div><span class="mono">Role</span><span>Zeeshan Ahmad, Chief Software Engineer</span></div>
+    <div><span class="mono">Built</span><span><Placeholder text="components cleared for publication" /></span></div>
+    <div><span class="mono">Outcome</span><span><Placeholder text="from AdventEHR" /></span></div>
+  </div>
+  <Terminal
+    size="sm"
+    title="d3x — case file"
+    status="● public facts only"
+    label="Terminal summary of the advanced EMR case study"
+    cursor={false}
+    lines={[
+      { c: 'd3x case advanced-emr --public' },
+      { o: '<span class="ash">client    </span>AdventEHR · healthcare software' },
+      { o: '<span class="ash">role      </span>Chief Software Engineer · Zeeshan Ahmad' },
+      { o: `<span class="ash">built     </span>${ph('components & stack')}` },
+      { c: 'd3x outcome advanced-emr' },
+      { o: '<span class="brass">pending</span>   <span class="ash">figures published only when AdventEHR approves</span>' },
+    ]}
+  />
+  <div class="frames">
+    <PlaceholderFrame text={PLACEHOLDERS.emrScreens} class="f1" />
+    <PlaceholderFrame text="Dates · brief" class="f2" />
+  </div>
+  {link && <a class="more" href={url('/work/advanced-emr/')}>Read the case study <span aria-hidden="true">→</span></a>}
+</article>
+<style>
+  .ct { font-size: clamp(28px, 2.8vw, 40px); font-weight: 450; letter-spacing: -.035em; line-height: 1.02; margin-top: 14px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 22px 0; border-top: 1px solid var(--hair); }
+  .facts > div { padding: 14px 14px 0 0; font-size: 14px; }
+  .facts .mono { display: block; color: var(--ash); margin-bottom: 6px; font-size: 10px; }
+  .frames { margin-top: 18px; display: grid; grid-template-columns: 1fr 200px; gap: 10px; }
+  .frames :global(.resframe) { min-height: 120px; font-size: 14px; }
+  .more { display: inline-block; margin-top: 22px; font-size: 15px; border-bottom: 1px solid var(--signal); padding-bottom: 2px; }
+  @media (max-width: 640px) { .facts { grid-template-columns: 1fr; } .frames { grid-template-columns: 1fr; } }
+</style>

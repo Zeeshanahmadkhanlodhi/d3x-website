@@ -1,0 +1,15 @@
+---
+/**
+ * Headline whose lines rise behind a mask (900ms, 90ms stagger).
+ * Wrap a word in *asterisks* to render it as the outline word.
+ */
+interface Props { lines: string[]; as?: 'h1' | 'h2' | 'h3' | 'p'; class?: string; style?: string; id?: string }
+const { lines, as: Tag = 'h2', class: cls = '', style, id } = Astro.props;
+const parse = (s: string) => s.split(/(\*[^*]+\*)/g).filter(Boolean).map((part) =>
+  part.startsWith('*') ? { t: part.slice(1, -1), o: true } : { t: part, o: false });
+---
+<Tag class:list={['disp', cls]} style={style} id={id} data-rise>
+  {lines.map((l) => (
+    <span class="line"><span class="li">{parse(l).map((p) => (p.o ? <span class="outline">{p.t}</span> : p.t))}</span></span>
+  ))}
+</Tag>

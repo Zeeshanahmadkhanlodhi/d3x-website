@@ -1,0 +1,45 @@
+---
+/** Generic retrieval (RAG) reference pattern. Labelled Illustrative: not a client system. */
+---
+<figure class="diagram">
+  <div class="scroll" tabindex="0" role="group" aria-label="Illustrative retrieval architecture diagram (scrolls horizontally on small screens)">
+  <svg viewBox="0 0 1320 430" role="img" aria-labelledby="rag-t rag-d" class="merge-draw" data-draw>
+    <title id="rag-t">Illustrative retrieval system architecture</title>
+    <desc id="rag-d">Ingest: sources (docs, records, database) are chunked and cleaned, embedded, and stored in a vector index with source links. Query: a user or app calls the API, the retriever runs a similarity search on the index, the LLM answers from the retrieved passages, the answer carries citations and goes through a human review gate. Evaluation and monitoring track answer quality and source hit rate.</desc>
+    <defs>
+      <marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#7FAF98" /></marker>
+      <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1E211F" /></pattern>
+    </defs>
+    <rect width="1320" height="430" fill="url(#dots)" />
+    <g font-family="Geist Mono, monospace" font-size="11" fill="#ECE7DE" letter-spacing=".5">
+      <text x="30" y="38" fill="#9A958B">INGEST</text><text x="30" y="250" fill="#9A958B">QUERY</text>
+      <rect x="30" y="60" width="170" height="70" rx="9" fill="#111211" stroke="#34312C" /><text x="46" y="88">SOURCES</text><text x="46" y="110" fill="#9A958B">docs · records · DB</text>
+      <rect x="250" y="60" width="170" height="70" rx="9" fill="#111211" stroke="#34312C" /><text x="266" y="88">CHUNK + CLEAN</text><text x="266" y="110" fill="#9A958B">pipeline job</text>
+      <rect x="470" y="60" width="170" height="70" rx="9" fill="#111211" stroke="#34312C" /><text x="486" y="88">EMBED</text><text x="486" y="110" fill="#9A958B">embedding model</text>
+      <rect x="690" y="40" width="200" height="110" rx="9" fill="#10392D" stroke="#4FD1A1" /><text x="708" y="72">VECTOR INDEX</text><text x="708" y="94" fill="#B9B3A6">chunks + metadata</text><text x="708" y="114" fill="#B9B3A6">source links kept</text>
+      <rect x="30" y="272" width="170" height="70" rx="9" fill="#111211" stroke="#34312C" /><text x="46" y="300">USER / APP</text><text x="46" y="322" fill="#9A958B">web · mobile · chat</text>
+      <rect x="250" y="272" width="170" height="70" rx="9" fill="#111211" stroke="#34312C" /><text x="266" y="300">API</text><text x="266" y="322" fill="#9A958B">auth · rate limits</text>
+      <rect x="470" y="272" width="170" height="70" rx="9" fill="#111211" stroke="#34312C" /><text x="486" y="300">RETRIEVER</text><text x="486" y="322" fill="#9A958B">top-k + filters</text>
+      <rect x="690" y="262" width="200" height="90" rx="9" fill="#111211" stroke="#ECE7DE" /><text x="708" y="292">LLM</text><text x="708" y="314" fill="#9A958B">prompt + retrieved</text><text x="708" y="334" fill="#9A958B">passages</text>
+      <rect x="940" y="262" width="170" height="90" rx="9" fill="#111211" stroke="#34312C" /><text x="956" y="292">ANSWER</text><text x="956" y="314" fill="#4FD1A1">+ citations</text>
+      <rect x="1150" y="262" width="140" height="90" rx="9" fill="#111211" stroke="#C8B27E" stroke-dasharray="4 4" /><text x="1166" y="292">HUMAN</text><text x="1166" y="314" fill="#C8B27E">review gate</text>
+      <rect x="940" y="40" width="350" height="110" rx="9" fill="none" stroke="#34312C" stroke-dasharray="3 5" /><text x="958" y="72">EVALUATION + MONITORING</text><text x="958" y="96" fill="#9A958B">answer quality · source hit rate</text><text x="958" y="116" fill="#9A958B">logs · feedback loop</text>
+    </g>
+    <g stroke="#7FAF98" stroke-width="1.3" fill="none">
+      <path class="draw" d="M200 95 H248" marker-end="url(#m)" /><path class="draw" d="M420 95 H468" marker-end="url(#m)" /><path class="draw" d="M640 95 H688" marker-end="url(#m)" />
+      <path class="draw" d="M200 307 H248" marker-end="url(#m)" /><path class="draw" d="M420 307 H468" marker-end="url(#m)" /><path class="draw" d="M640 307 H688" marker-end="url(#m)" /><path class="draw" d="M890 307 H938" marker-end="url(#m)" /><path class="draw" d="M1110 307 H1148" marker-end="url(#m)" />
+      <path d="M555 270 C555 220 790 200 790 152" stroke-dasharray="5 5" marker-end="url(#m)" />
+      <path d="M1025 260 V152" stroke-dasharray="2 5" />
+    </g>
+    <g font-family="Geist Mono, monospace" font-size="10" fill="#4FD1A1"><text x="600" y="218">similarity search</text></g>
+  </svg>
+  </div>
+  <figcaption class="dg"><span class="illus">Illustrative — generic reference pattern, not a client system</span><span class="mono ash">Real client architecture is produced per project</span></figcaption>
+</figure>
+<style>
+  .diagram { border: 1px solid var(--hair); border-radius: 18px; background: #0d0e0d; padding: 10px 10px 0; }
+  .scroll { overflow-x: auto; border-radius: 10px; }
+  .scroll svg { min-width: 760px; width: 100%; height: auto; }
+  .dg { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 8px 18px; }
+  .dg .mono { font-size: 10px; }
+</style>

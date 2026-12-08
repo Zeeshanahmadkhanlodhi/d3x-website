@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import geistSans from '../assets/fonts/Geist-Variable.woff2?url';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+import { absUrl, url } from '../lib/url';
+import type { PathKey } from '../data/services';
+
+interface Props {
+  title: string;
+  description?: string;
+  path?: PathKey;
+  active?: string;
+  noindex?: boolean;
+  ogImage?: string;
+}
+const { title, description = SITE.description, path = 'build', active, noindex = false, ogImage = '/og.jpg' } = Astro.props;
+const fullTitle = title === SITE.name ? `D3X — ${SITE.tagline}` : `${title} — D3X`;
+const canonical = absUrl(Astro.url.pathname.replace(import.meta.env.BASE_URL, '/'));
+const og = absUrl(ogImage);
+const pathColor = { build: 'var(--signal)', grow: 'var(--brass)', both: 'var(--pearl)' }[path];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'D3X',
+  alternateName: 'DthreeX',
+  url: absUrl('/'),
+  description: SITE.description,
+  address: { '@type': 'PostalAddress', addressLocality: 'Newcastle upon Tyne', addressCountry: 'GB' },
+  founder: { '@type': 'Person', name: 'Zeeshan Ahmad', jobTitle: 'Founder & CTO' },
+};
+---
+<!doctype html>
+<html lang="en-GB" data-path={path}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0B0B0A" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={url('/favicon.ico')} sizes="32x32" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="manifest" href={url('/site.webmanifest')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <link rel="preload" href={geistSans} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="D3X" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="D3X — Two paths. One release." />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('motion');
+          // Safety net: if the motion script never runs, show everything.
+          setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('motion'); }, 2500);
+        }
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body style={`--path:${pathColor}`}>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wipe" aria-hidden="true"></div>
+    <Nav active={active} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

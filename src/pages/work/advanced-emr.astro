@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Rise from '../../components/Rise.astro';
+import Src from '../../components/Src.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import PlaceholderFrame from '../../components/PlaceholderFrame.astro';
+import Terminal from '../../components/Terminal.astro';
+import Cta from '../../components/Cta.astro';
+import { PLACEHOLDERS } from '../../data/site';
+import { url } from '../../lib/url';
+const ph = (t: string) => `<span class="res"><span class="k">Placeholder · </span>${t}</span>`;
+---
+<Base title="Advanced EMR case study" description="Case study: the advanced EMR at AdventEHR, where D3X founder Zeeshan Ahmad is Chief Software Engineer. Details are published only as AdventEHR approves them." active="Work">
+  <PageHero kicker="Case study · Healthcare" kickerClass="sig" lines={['The advanced', '*EMR.*']} lead="Healthcare software used by real clinical teams, at AdventEHR, where Zeeshan Ahmad is Chief Software Engineer.">
+    <p class="status" data-fade><Placeholder text={PLACEHOLDERS.emrDetails} /></p>
+  </PageHero>
+
+  <section class="sec" aria-labelledby="facts-h">
+    <h2 class="sr-only" id="facts-h">Case facts</h2>
+    <dl class="facts">
+      <div><dt class="mono">Client</dt><dd>AdventEHR</dd></div>
+      <div><dt class="mono">Sector</dt><dd>Healthcare</dd></div>
+      <div><dt class="mono">Role</dt><dd>Zeeshan Ahmad, Chief Software Engineer</dd></div>
+      <div><dt class="mono">Dates</dt><dd><Placeholder text="dates" /></dd></div>
+      <div><dt class="mono">Brief</dt><dd><Placeholder text="brief" /></dd></div>
+      <div><dt class="mono">Components</dt><dd><Placeholder text="components cleared for publication" /></dd></div>
+      <div><dt class="mono">Outcome</dt><dd><Placeholder text="figures, from AdventEHR" /></dd></div>
+      <div><dt class="mono">Permission</dt><dd><Placeholder text={PLACEHOLDERS.emrPermission} /></dd></div>
+    </dl>
+  </section>
+
+  <section class="sec" aria-labelledby="prin-h">
+    <div class="principle">
+      <div>
+        <p class="mono ash">The test</p>
+        <Rise lines={['Minutes back,', 'or it does', '*not ship.*']} id="prin-h" />
+      </div>
+      <div class="pq">
+        <p class="big">Clinicians do not resist technology. They resist technology that costs them time with patients.</p>
+        <p>AI was allowed to draft, find a record and summarise history, and kept out of judgement calls. Some impressive-sounding features did not ship because they saved the system time and cost the clinician time. <Src src="Site" /></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="story-h">
+    <div class="sh"><div><p class="mono ash">The work</p><Rise lines={['Brief, build,', 'outcome.']} id="story-h" /></div><p data-fade>Each part is published as AdventEHR approves it. Until then, it stays a labelled placeholder.</p></div>
+    <ol class="story">
+      <li><span class="k">01</span><h3>Problem</h3><PlaceholderFrame text="The clinical problem and the brief" /></li>
+      <li><span class="k">02</span><h3>Approach</h3><PlaceholderFrame text="Decisions, trade-offs and what was left out" /></li>
+      <li><span class="k">03</span><h3>Architecture</h3><PlaceholderFrame text={PLACEHOLDERS.emrArchitecture} /></li>
+      <li><span class="k">04</span><h3>Outcome</h3><PlaceholderFrame text={PLACEHOLDERS.emrOutcome} /></li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="screens-h">
+    <div class="sh"><div><p class="mono ash">Screens</p><Rise lines={['De-identified,', 'approved.']} id="screens-h" /></div><p data-fade>No patient data and no internal details. Screens appear only after de-identification and AdventEHR’s approval.</p></div>
+    <div class="screens">
+      <PlaceholderFrame text={PLACEHOLDERS.emrScreens} class="s1" />
+      <PlaceholderFrame text="Screenshot 2 · de-identified" class="s2" />
+      <PlaceholderFrame text="Screenshot 3 · de-identified" class="s3" />
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="file-h">
+    <div class="sh"><div><p class="mono ash">Case file</p><Rise lines={['What’s public', 'so far.']} id="file-h" /></div><p data-fade>Repository names, structure and internal stack details are withheld.</p></div>
+    <Terminal
+      title="d3x — case file"
+      status="● public facts only"
+      label="Terminal summary of what is public about the advanced EMR case study"
+      lines={[
+        { c: 'd3x case advanced-emr --public' },
+        { o: '<span class="ash">client    </span>AdventEHR · healthcare software' },
+        { o: '<span class="ash">role      </span>Chief Software Engineer · Zeeshan Ahmad' },
+        { o: `<span class="ash">built     </span>${ph('components & stack')}` },
+        { o: `<span class="ash">dates     </span>${ph('dates · brief')}` },
+        { c: 'd3x outcome advanced-emr' },
+        { o: '<span class="brass">pending</span>   <span class="ash">figures published only when AdventEHR approves</span>' },
+      ]}
+    />
+    <p class="back"><a href={url('/work/')}><span aria-hidden="true">←</span> All work</a></p>
+  </section>
+
+  <Cta text="Building clinical or regulated software? Tell us what it needs to do. You’ll speak with an engineer, not a salesperson." />
+</Base>
+<style>
+  .status { margin-top: 28px; font-size: 16px; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hair); }
+  .facts > div { padding: 18px 20px 18px 0; border-bottom: 1px solid var(--hair); font-size: 15px; }
+  .facts dt { color: var(--ash); font-size: 10px; margin-bottom: 8px; }
+  @media (max-width: 1000px) { .facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .facts { grid-template-columns: 1fr; } }
+  .principle { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; }
+  .principle :global(h2) { font-size: var(--fs-h2); margin-top: 16px; }
+  .pq .big { font-size: clamp(22px, 1.2rem + 1vw, 30px); letter-spacing: -.02em; line-height: 1.3; margin-bottom: 20px; }
+  .pq p:not(.big) { color: var(--stone); }
+  @media (max-width: 900px) { .principle { grid-template-columns: 1fr; gap: 32px; } }
+  .story { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .story .k { font-family: var(--mono); font-size: 11px; color: var(--signal); }
+  .story h3 { font-size: 26px; font-weight: 450; letter-spacing: -.03em; margin: 10px 0 16px; }
+  .story :global(.resframe) { min-height: 200px; font-size: 14px; }
+  @media (max-width: 1100px) { .story { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .story { grid-template-columns: 1fr; } }
+  .screens { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; min-height: 420px; }
+  .screens :global(.s1) { grid-row: 1 / 3; }
+  @media (max-width: 800px) { .screens { grid-template-columns: 1fr; grid-template-rows: auto; } .screens :global(.s1) { grid-row: auto; min-height: 220px; } .screens :global(.resframe) { min-height: 140px; } }
+  .back { margin-top: 32px; }
+  .back a { border-bottom: 1px solid var(--signal); padding-bottom: 2px; }
+</style>
