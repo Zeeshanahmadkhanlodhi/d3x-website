@@ -16,7 +16,7 @@ const html = lines
 ---
 <figure class:list={['term', size === 'sm' && 'sm']} data-term>
   <div class="bar3" aria-hidden="true"><i></i><i></i><i></i><span class="mono ash">{title}</span>{status && <span class="mono sig status">{status}</span>}</div>
-  <div class="term-scroll">
+  <div class="term-scroll" data-term-scroll>
     <pre role="region" tabindex="0" aria-label={label}><Fragment set:html={html} />{cursor && <Fragment set:html={'\n<span class="ln cmd last"><span class="sig" aria-hidden="true">$</span> <span class="cur" aria-hidden="true"></span></span>'} />}</pre>
   </div>
 </figure>
@@ -25,19 +25,50 @@ const html = lines
     position: relative;
     overflow: hidden;
   }
+  .term-scroll::before,
   .term-scroll::after {
     content: "";
     position: absolute;
     top: 0;
-    right: 0;
     bottom: 0;
     width: 28px;
     pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.2s var(--ease, ease);
+  }
+  .term-scroll::before {
+    left: 0;
+    background: linear-gradient(270deg, transparent, #0d0e0d 85%);
+  }
+  .term-scroll::after {
+    right: 0;
     background: linear-gradient(90deg, transparent, #0d0e0d 85%);
   }
-  .term-scroll:focus-within::after {
-    opacity: 0.35;
-  }
+  .term-scroll.scroll-left::before { opacity: 1; }
+  .term-scroll.scroll-right::after { opacity: 1; }
   .status { margin-left: auto !important; font-size: 10px; }
   @media (max-width: 640px) { .status { margin-left: 0 !important; width: 100%; } }
 </style>
+<script>
+  function updateTermScrollFades(wrapper: HTMLElement) {
+    const pre = wrapper.querySelector('pre');
+    if (!pre) return;
+    const canScroll = pre.scrollWidth > pre.clientWidth + 2;
+    const left = canScroll && pre.scrollLeft > 2;
+    const right = canScroll && pre.scrollLeft + pre.clientWidth < pre.scrollWidth - 2;
+    wrapper.classList.toggle('scroll-left', left);
+    wrapper.classList.toggle('scroll-right', right);
+  }
+
+  function bindTermScroll(wrapper: HTMLElement) {
+    const pre = wrapper.querySelector('pre');
+    if (!pre) return;
+    const onChange = () => updateTermScrollFades(wrapper);
+    pre.addEventListener('scroll', onChange, { passive: true });
+    new ResizeObserver(onChange).observe(pre);
+    onChange();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-term-scroll]').forEach(bindTermScroll);
+</script>
