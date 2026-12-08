@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Rise from '../components/Rise.astro';
+import Placeholder from '../components/Placeholder.astro';
+import PlaceholderFrame from '../components/PlaceholderFrame.astro';
+import Src from '../components/Src.astro';
+import { FOUNDER, PLACEHOLDERS, SITE } from '../data/site';
+import { SERVICES, PATHS, servicePath } from '../data/services';
+import { url } from '../lib/url';
+const steps = [
+  { k: '01', t: 'Scoping call', d: 'The business, the users and what success looks like. A firm quote follows the call.' },
+  { k: '02', t: 'First working version', d: 'Something real to click early, not a slide deck.' },
+  { k: '03', t: 'Weekly demo', d: 'Progress shown every week against the agreed scope.' },
+  { k: '04', t: 'Handover', d: 'Documentation and a walkthrough, so your team can run it — or we keep running it.' },
+];
+---
+<Base title="Book a call" description="Book a call with D3X. Tell us what you’re building or what you need to grow; you’ll speak with an engineer, not a salesperson." path="both">
+  <PageHero kicker="● Book a call" kickerClass="sig" glow="both" lines={['Book', 'a *call.*']} lead="Tell us what you’re building or what you need to grow. You’ll speak with an engineer, not a salesperson." />
+
+  <section class="sec" aria-labelledby="book-h">
+    <div class="book">
+      <div class="panel">
+        <h2 class="mono ash" id="book-h">Pick a time</h2>
+        <PlaceholderFrame text={`${PLACEHOLDERS.calendar} — the booking calendar will be embedded or linked here`} class="cal" />
+        <dl class="fl">
+          <div><dt class="mono">Scheduling</dt><dd><Placeholder text={PLACEHOLDERS.calendar} /></dd></div>
+          <div><dt class="mono">Email</dt><dd><Placeholder text={PLACEHOLDERS.email} /></dd></div>
+          <div><dt class="mono">Based</dt><dd>{SITE.location}, UK time</dd></div>
+        </dl>
+      </div>
+      <aside class="interim" aria-labelledby="interim-h">
+        <h2 class="mono sig" id="interim-h">In the meantime</h2>
+        <p class="big">Until the booking link is live, message Zeeshan on LinkedIn.</p>
+        <a class="btn" href={FOUNDER.linkedin} target="_blank" rel="noopener">Message on LinkedIn <span class="sr-only">(opens in a new tab)</span><span class="arr" aria-hidden="true">↗</span></a>
+        <p class="ash small">LinkedIn: {FOUNDER.linkedinHandle}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="bring-h">
+    <div class="sh"><div><p class="mono ash">Before the call</p><Rise lines={['Bring three', 'things.']} id="bring-h" /></div><p data-fade>A rough answer is fine. The call is where it gets sharper.</p></div>
+    <ol class="bring">
+      <li><span class="k">01</span><h3>What you’re building</h3><p>Web, mobile, AI, or the growth around it.</p></li>
+      <li><span class="k">02</span><h3>Who it’s for</h3><p>The people who will use it, and what they do today.</p></li>
+      <li><span class="k">03</span><h3>When it should ship</h3><p>A date, or “as soon as it’s right”.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="after-h">
+    <div class="sh"><div><p class="mono ash">After the call</p><Rise lines={['What happens', 'next.']} id="after-h" /></div><p data-fade>Scoping call, first working version, weekly demo, handover <Src src="Site" />.</p></div>
+    <ol class="after">
+      {steps.map((s) => <li><span class="k">{s.k}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="paths-h">
+    <div class="sh"><div><p class="mono ash">Not sure where to start?</p><Rise lines={['Pick a path.']} id="paths-h" /></div></div>
+    <ul class="svcs">
+      {SERVICES.map((s) => (
+        <li><a class="row-link" href={url(servicePath(s))} style={`--path:${PATHS[s.path].colorVar}`}><span class="mono n">{s.num}</span><span class="t">{s.name}</span><span class="mono p">{PATHS[s.path].label} <span aria-hidden="true">→</span></span></a></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+<style>
+  .book { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: stretch; }
+  .panel, .interim { background: var(--carbon); border: 1px solid var(--hair); border-radius: var(--radius); padding: clamp(22px, 2.6vw, 36px); }
+  .panel :global(.cal) { min-height: 280px; margin: 18px 0 24px; }
+  .fl dd { margin: 0; }
+  .interim { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; background: radial-gradient(ellipse 90% 80% at 0% 0%, rgba(16,57,45,.7), var(--carbon) 70%); }
+  .interim .big { font-size: clamp(22px, 1.1rem + 1vw, 30px); letter-spacing: -.025em; line-height: 1.25; }
+  .small { font-size: 13px; }
+  @media (max-width: 900px) { .book { grid-template-columns: 1fr; } }
+  .bring, .after { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--hair); }
+  .after { grid-template-columns: repeat(4, 1fr); }
+  .bring li, .after li { padding: 30px 24px 20px 0; }
+  .bring li + li, .after li + li { padding-left: 24px; border-left: 1px solid var(--hair); }
+  .k { font-family: var(--mono); font-size: 11px; color: var(--signal); }
+  .bring h3, .after h3 { font-size: clamp(22px, 2vw, 28px); font-weight: 450; letter-spacing: -.03em; margin: 12px 0 10px; line-height: 1.15; }
+  .bring p, .after p { color: var(--stone); font-size: 14.5px; }
+  @media (max-width: 900px) {
+    .bring, .after { grid-template-columns: 1fr; }
+    .bring li, .after li, .bring li + li, .after li + li { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--hair); }
+  }
+  .svcs { border-top: 1px solid var(--hair); }
+  .svcs a { display: grid; grid-template-columns: 70px 1fr auto; align-items: baseline; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--hair); }
+  .svcs .n, .svcs .p { color: var(--path); }
+  .svcs .t { font-size: clamp(24px, 2.4vw, 34px); font-weight: 450; letter-spacing: -.03em; line-height: 1.15; }
+</style>

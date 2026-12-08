@@ -1,0 +1,13 @@
+---
+import { PROCESS } from '../data/site';
+interface Props { steps?: string[] }
+const { steps } = Astro.props;
+---
+<div class="pipe">
+  <span class="bar" aria-hidden="true"></span>
+  <ol>
+    {PROCESS.map((p, i) => (
+      <li><span class="dot" aria-hidden="true"></span><span class="k">{p.k}</span><h3>{p.t}</h3><p>{steps ? steps[i] : p.d}</p></li>
+    ))}
+  </ol>
+</div>

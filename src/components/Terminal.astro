@@ -1,0 +1,24 @@
+---
+/**
+ * Terminal panel. Commands type once at 28ms/char when scrolled into view; output lines fade in.
+ * Without JS (or with reduced motion) everything is visible as plain text.
+ * `o` lines are trusted, authored HTML (spans for colour only).
+ */
+interface Line { c?: string; o?: string }
+interface Props { title: string; status?: string; lines: Line[]; size?: 'sm' | 'md'; label: string; cursor?: boolean }
+const { title, status, lines, size = 'md', label, cursor = true } = Astro.props;
+const html = lines
+  .map((l) =>
+    l.c !== undefined
+      ? `<span class="ln cmd"><span class="sig" aria-hidden="true">$</span> <span class="t">${l.c}</span></span>`
+      : `<span class="ln out">${l.o}</span>`)
+  .join('\n');
+---
+<figure class:list={['term', size === 'sm' && 'sm']} data-term>
+  <div class="bar3" aria-hidden="true"><i></i><i></i><i></i><span class="mono ash">{title}</span>{status && <span class="mono sig status">{status}</span>}</div>
+  <pre tabindex="0" aria-label={label}><Fragment set:html={html} />{cursor && <Fragment set:html={'\n<span class="ln cmd last"><span class="sig" aria-hidden="true">$</span> <span class="cur" aria-hidden="true"></span></span>'} />}</pre>
+</figure>
+<style>
+  .status { margin-left: auto !important; font-size: 10px; }
+  @media (max-width: 640px) { .status { margin-left: 0 !important; width: 100%; } }
+</style>

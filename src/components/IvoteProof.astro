@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { IVOTE } from '../lib/images';
+import Src from './Src.astro';
+interface Props { heading?: 'h2' | 'h3' }
+const { heading: H = 'h3' } = Astro.props;
+---
+<article class="card ivote">
+  <div>
+    <p class="mono brass">Civic engagement · Android</p>
+    <H class="ct">iVote</H>
+    <p class="d">A community voting app for elections and issue debates, built at Elite Office Corps. Launched on Google Play in July 2023, Android only.</p>
+    <div class="fl">
+      <div><span class="mono">Users</span><span>5,000+ registered in the first 3 months <Src src="CV" /></span></div>
+      <div><span class="mono">Stack</span><span>Flutter / Dart <Src src="Repo" /></span></div>
+      <div><span class="mono">Screen</span><span>Real store screenshot <Src src="Play" /></span></div>
+    </div>
+  </div>
+  <div class="phone">
+    <Image src={IVOTE} alt="iVote sign-in screen as published on Google Play (demo data)" widths={[210, 420]} sizes="210px" loading="lazy" quality={75} />
+  </div>
+</article>
+<style>
+  .ivote { display: grid; grid-template-columns: 1fr 210px; gap: 24px; align-items: end; }
+  .ct { font-size: clamp(28px, 2.8vw, 40px); font-weight: 450; letter-spacing: -.035em; line-height: 1.02; margin-top: 14px; }
+  .d { font-size: 14.5px; color: var(--stone); margin: 14px 0; }
+  .fl > div { grid-template-columns: 70px 1fr; }
+  .phone { width: 210px; aspect-ratio: 210 / 430; border-radius: 30px; border: 6px solid #222524; overflow: hidden; background: #fff; box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+  .phone :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  @media (max-width: 1200px) and (min-width: 1001px) { .ivote { grid-template-columns: 1fr; } .phone { justify-self: center; } }
+  @media (max-width: 520px) { .ivote { grid-template-columns: 1fr; } .phone { justify-self: center; width: 190px; } }
+</style>
