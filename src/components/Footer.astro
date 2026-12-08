@@ -1,0 +1,49 @@
+---
+import { FOUNDER, NAV, SITE } from '../data/site';
+import { SERVICES, servicePath } from '../data/services';
+import { url } from '../lib/url';
+---
+<footer class="foot">
+  <div class="cols">
+    <div>
+      <a class="logo" href={url('/')}><i aria-hidden="true"></i>D3X</a>
+      <p class="stone blurb">A technical studio in {SITE.location}. Two paths, Build and Grow, meeting in end-to-end deployment.</p>
+    </div>
+    <nav aria-label="Services">
+      <p class="mono ash h">Services</p>
+      <ul>{SERVICES.map((s) => <li><a href={url(servicePath(s))}><span class="mono n">{s.num}</span> {s.name}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Studio">
+      <p class="mono ash h">Studio</p>
+      <ul>
+        {NAV.filter((n) => !['Build', 'Grow', 'Deployment'].includes(n.label)).map((n) => <li><a href={url(n.href)}>{n.label}</a></li>)}
+        <li><a href={url('/work/advanced-emr/')}>EMR case study</a></li>
+        <li><a href={url('/book-a-call/')}>Book a call</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="mono ash h">Elsewhere</p>
+      <ul>
+        <li><a href={FOUNDER.linkedin} rel="noopener" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></li>
+        <li><a href={FOUNDER.github} rel="noopener" target="_blank">GitHub<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="base mono">
+    <span>D3X · {SITE.location}</span><span>Build · Grow · Deployment</span><span>© {SITE.year} D3X</span>
+  </div>
+</footer>
+<style>
+  .foot { border-top: 1px solid var(--hair); padding: 64px var(--gutter) 0; }
+  .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 56px; }
+  .logo { font-weight: 600; font-size: 22px; letter-spacing: -.04em; display: inline-flex; align-items: center; gap: 10px; }
+  .logo i { width: 9px; height: 9px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 14px var(--signal); }
+  .blurb { font-size: 14.5px; max-width: 320px; margin-top: 16px; }
+  .h { font-size: 10.5px; margin-bottom: 14px; }
+  ul li a { display: inline-block; padding: 5px 0; font-size: 14.5px; color: var(--stone); transition: color .25s var(--ease); }
+  ul li a:hover { color: var(--pearl); }
+  .n { font-size: 10.5px; color: var(--ash); margin-right: 6px; }
+  .base { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding: 28px 0 34px; border-top: 1px solid var(--hair); font-size: 11px; color: var(--ash); }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .cols { grid-template-columns: 1fr; gap: 32px; } }
+</style>

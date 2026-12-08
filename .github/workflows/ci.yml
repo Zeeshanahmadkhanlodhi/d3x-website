@@ -1,0 +1,47 @@
+# Quality gate: build, then run axe (accessibility) and Lighthouse CI against the built site.
+# Runs only once this repo is pushed to GitHub (on pull requests and pushes to main).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    env:
+      BASE_PATH: /d3x-website/
+      SITE_URL: http://localhost:4321
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: axe (all pages, desktop + mobile)
+        run: |
+          node scripts/serve.mjs &
+          SERVER=$!
+          npx --yes wait-on@8 http://localhost:4321/d3x-website/
+          npm run test:a11y
+          kill $SERVER
+      - name: Lighthouse CI
+        run: npx --yes @lhci/cli@0.15.x autorun
+        env:
+          LHCI_BUILD_CONTEXT__CURRENT_HASH: ${{ github.sha }}
+      - name: Keep Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports
+          if-no-files-found: ignore

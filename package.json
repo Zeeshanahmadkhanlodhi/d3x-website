@@ -1,0 +1,30 @@
+{
+  "name": "d3x-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "D3X agency website: static Astro build, portable between GitHub Pages and root hosting.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:root": "BASE_PATH=/ astro build",
+    "preview": "astro preview",
+    "serve": "node scripts/serve.mjs",
+    "test:a11y": "node scripts/axe.mjs",
+    "check": "astro check"
+  },
+  "engines": {
+    "node": ">=20.3"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "geist": "^1.9.2",
+    "gsap": "^3.15.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.65.2"
+  }
+}

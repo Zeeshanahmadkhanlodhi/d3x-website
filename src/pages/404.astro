@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { url } from '../lib/url';
+import { SERVICES, servicePath } from '../data/services';
+---
+<Base title="Page not found" description="This page doesn’t exist. Head back to D3X." noindex>
+  <PageHero kicker="404 · Not found" lines={['This branch', 'didn’t *merge.*']} lead="The page you asked for isn’t here. It may have moved, or the link may be wrong.">
+    <div class="acts" data-fade>
+      <a class="btn" href={url('/')}>Back to home <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn ghost" href={url('/work/')}>See the work</a>
+    </div>
+  </PageHero>
+  <section class="sec" aria-labelledby="svc404">
+    <h2 class="mono ash" id="svc404">Services</h2>
+    <ul class="l">{SERVICES.map((s) => <li><a href={url(servicePath(s))}><span class="mono ash">{s.num}</span> {s.name}</a></li>)}</ul>
+  </section>
+</Base>
+<style>
+  .acts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; }
+  .l { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 20px; font-size: 20px; letter-spacing: -.02em; }
+  .l a { border-bottom: 1px solid var(--hair2); padding: 4px 0; }
+  .l a:hover { border-color: var(--signal); }
+</style>

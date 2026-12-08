@@ -1,0 +1,14 @@
+---
+import type { Src } from '../data/site';
+interface Props { src: Src }
+const { src } = Astro.props;
+const titles: Record<Src, string> = {
+  CV: 'Source: Zeeshan’s CV',
+  Site: 'Source: Zeeshan’s portfolio site',
+  LinkedIn: 'Source: Zeeshan’s LinkedIn profile',
+  Repo: 'Source: code repository',
+  DOI: 'Source: IEEE Xplore DOI',
+  Play: 'Source: Google Play listing',
+};
+---
+<span class="tag src" title={titles[src]}><span class="sr-only">Source: </span>{src}</span>

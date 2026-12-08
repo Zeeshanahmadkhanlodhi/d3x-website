@@ -1,0 +1,174 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Rise from '../../components/Rise.astro';
+import Src from '../../components/Src.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import PlaceholderFrame from '../../components/PlaceholderFrame.astro';
+import ProcessPipe from '../../components/ProcessPipe.astro';
+import RagDiagram from '../../components/RagDiagram.astro';
+import Cta from '../../components/Cta.astro';
+import { SERVICES, PATHS, serviceBySlug, servicePath, type Service } from '../../data/services';
+import { PLACEHOLDERS } from '../../data/site';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+interface Props { s: Service }
+const { s } = Astro.props;
+const path = PATHS[s.path];
+const pathClass = { build: 'sig', grow: 'brass', both: 'pearl' }[s.path];
+const related = s.worksWith.map(serviceBySlug);
+const deploy = serviceBySlug('end-to-end-deployment');
+const active = s.path === 'build' ? 'Build' : s.path === 'grow' ? 'Grow' : 'Deployment';
+const relatedAll = s.slug === 'end-to-end-deployment' ? related : [...related.filter((r) => r.slug !== deploy.slug), deploy].slice(0, 3);
+---
+<Base title={s.name} description={s.description} path={s.path} active={active}>
+  <section class="hero" data-hero aria-labelledby="svc-h">
+    <div class="hero-media">
+      <Photo name={s.image} priority sizes="(max-width: 800px) 100vw, 52vw" widths={[480, 768, 1080]} position={s.imagePosition} />
+      <div class="fade" aria-hidden="true"></div>
+    </div>
+    <p class="standin si">Stand-in imagery</p>
+    <div class="c">
+      <p class="crumb" data-fade><span class:list={['mono', pathClass]}>{path.label}</span><span class="ln" aria-hidden="true"></span><span class="mono ash"><span class="sr-only">Service </span>{s.num} / 07</span></p>
+      <Rise as="h1" id="svc-h" lines={s.titleLines} style={`--fit:calc((100vw - 2 * var(--gutter)) / ${(Math.max(...s.titleLines.map((l) => l.length)) * 0.6).toFixed(2)})`} />
+      <p class="lead" data-fade>{s.lead}</p>
+      <a class="btn" href={url('/book-a-call/')} data-fade>Book a call <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <dl class="meta" data-fade>
+      <div><dt class="mono">Path</dt><dd>{path.label}</dd></div>
+      <div><dt class="mono">Works with</dt><dd>{related.slice(0, 2).map((r, i) => <>{i > 0 && ' · '}<a href={url(servicePath(r))}>{r.num} {r.name}</a></>)}</dd></div>
+      <div><dt class="mono">Ships through</dt><dd>{s.slug === deploy.slug ? 'Both paths merge here' : <a href={url(servicePath(deploy))}>07 End-to-end deployment</a>}</dd></div>
+      <div><dt class="mono">Engagement terms</dt><dd><Placeholder text="scope & pricing" /></dd></div>
+    </dl>
+  </section>
+
+  <section class="sec" aria-labelledby="caps-h">
+    <div class="sh"><div><p class="mono ash">What we build</p><Rise lines={[s.capsHeading]} id="caps-h" /></div><p data-fade>{s.capsIntro}</p></div>
+    {s.scopePending && <p class="scope"><Placeholder text={s.slug === 'marketing' ? PLACEHOLDERS.scopeMarketing : PLACEHOLDERS.scopeAcquisition} /></p>}
+    <ul class="caps">
+      {s.caps.map((c, i) => (
+        <li class="cap" data-fade>
+          <span class="ix">0{i + 1}</span>
+          <h3>{c.title}</h3>
+          <p>{c.body}</p>
+          <span class="s">{c.scopePending ? <Placeholder text="scope" /> : c.stack} {c.src && <Src src={c.src} />}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="prin-h">
+    <h2 class="mono ash" id="prin-h">Principles</h2>
+    <ul class="prin">
+      {s.principles.map((p) => (
+        <li><Rise as="h3" lines={p.title.split('\n')} /><p>{p.body}</p></li>
+      ))}
+    </ul>
+    <p class="mono ash note">{s.principlesNote}</p>
+  </section>
+
+  {s.diagram === 'rag' && (
+    <section class="sec" aria-labelledby="arch-h">
+      <div class="sh"><div><p class="mono ash">Reference architecture</p><Rise lines={['How a retrieval', 'system is put together.']} id="arch-h" /></div><p data-fade>The general pattern we start from. Each project’s real architecture is drawn up in the architecture stage and shared with the client.</p></div>
+      <RagDiagram />
+    </section>
+  )}
+
+  <section class="sec" aria-labelledby="steps-h">
+    <div class="sh"><div><p class="mono ash">How a {s.name === 'IT' || s.name === 'ML' ? s.name : s.name.toLowerCase()} project runs</p><Rise lines={s.stepsHeading} id="steps-h" /></div><p data-fade>{s.stepsIntro}</p></div>
+    <ProcessPipe steps={s.steps} />
+  </section>
+
+  <section class="sec" aria-labelledby="proof-h">
+    <div class="sh"><div><p class="mono ash">Proof</p><Rise lines={s.proofHeading} id="proof-h" /></div><p data-fade>{s.proofIntro}</p></div>
+    <ul class="proof">
+      {s.proof.map((p) => (
+        <li class="pc" data-fade><p class="mono ash">{p.kicker}</p><h3>{p.title}</h3><p class="b">{p.body} <Src src={p.src} /></p></li>
+      ))}
+    </ul>
+    <PlaceholderFrame text={`Client ${s.name} case study · name, problem, approach, outcome, approved by the client`} class="clientcase" />
+  </section>
+
+  <section class="sec rel-sec" aria-labelledby="rel-h">
+    <h2 class="mono ash" id="rel-h">Related services</h2>
+    <ul class="rel">
+      {relatedAll.map((r) => (
+        <li><a class="row-link" href={url(servicePath(r))} style={`--path:${PATHS[r.path].colorVar}`}><b>{r.num} {r.name}</b><span class:list={['mono', { build: 'sig', grow: 'brass', both: 'pearl' }[r.path]]}>{PATHS[r.path].label} <span aria-hidden="true">→</span></span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <Cta grid label={`● ${s.num} ${s.name}`} labelClass={pathClass} text={s.ctaText} />
+</Base>
+
+<style>
+  .hero { position: relative; min-height: clamp(720px, 100svh, 900px); overflow: hidden; border-bottom: 1px solid var(--hair); display: flex; flex-direction: column; }
+  .hero-media { position: absolute; right: 0; top: 0; width: 52%; height: 100%; }
+  .hero-media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .hero .fade { position: absolute; inset: 0 0 0 -92.3%; background: linear-gradient(90deg, #0b0b0a 48%, rgba(11,11,10,.3) 70%, rgba(11,11,10,.1)), linear-gradient(0deg, #0b0b0a 0, rgba(11,11,10,0) 25%); }
+  .si { position: absolute; right: var(--gutter); top: 96px; }
+  .c { position: relative; padding: clamp(120px, 15.5vh, 140px) var(--gutter) 0; max-width: 900px; }
+  .crumb { display: flex; gap: 10px; align-items: center; }
+  .crumb .ln { width: 60px; height: 1px; background: var(--path); }
+  .hero :global(h1) { font-size: min(var(--fs-h1), var(--fit, 100vw)); margin: 30px 0 0; }
+  .lead { font-size: clamp(19px, 1.2rem + .5vw, 24px); letter-spacing: -.015em; line-height: 1.35; max-width: 640px; margin: 34px 0; color: var(--pearl); }
+  .meta { position: relative; margin: auto var(--gutter) 40px; padding-top: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hair); }
+  .meta > div { padding: 16px 20px 0 0; font-size: 14px; }
+  .meta dt { display: block; color: var(--ash); font-size: 10px; margin-bottom: 6px; }
+  .meta a { border-bottom: 1px solid var(--hair2); transition: border-color .3s var(--ease); }
+  .meta a:hover { border-color: var(--path); }
+  @media (max-width: 800px) {
+    .hero { min-height: 0; }
+    .hero-media { position: relative; width: 100%; height: 260px; margin-top: 70px; }
+    .hero .fade { inset: 0; background: linear-gradient(180deg, #0b0b0a 0, rgba(11,11,10,0) 25%, rgba(11,11,10,.2) 60%, #0b0b0a 100%); }
+    .si { top: 80px; }
+    .c { padding-top: 0; margin-top: -40px; }
+    .hero :global(h1) { margin-top: 18px; }
+    .lead { margin: 22px 0 26px; }
+    .meta { grid-template-columns: 1fr 1fr; margin-top: 48px; row-gap: 14px; }
+  }
+  @media (max-width: 420px) { .meta { grid-template-columns: 1fr; } }
+
+  .scope { margin: -24px 0 28px; font-size: 15px; }
+  .caps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .cap { background: var(--carbon); border: 1px solid var(--hair); border-radius: var(--radius); padding: 26px; min-height: 330px; display: flex; flex-direction: column; transition: border-color .4s var(--ease), transform .4s var(--ease); }
+  .cap:hover { border-color: color-mix(in srgb, var(--path) 45%, var(--hair)); }
+  .cap .ix { font-family: var(--mono); font-size: 11px; color: var(--path); }
+  .cap h3 { font-size: clamp(24px, 2.1vw, 30px); font-weight: 450; letter-spacing: -.035em; line-height: 1.05; margin: 60px 0 14px; }
+  .cap p { font-size: 14px; color: var(--stone); }
+  .cap .s { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--hair); font-family: var(--mono); font-size: 10.5px; color: var(--ash); letter-spacing: .03em; }
+  @media (max-width: 1100px) { .caps { grid-template-columns: 1fr 1fr; } .cap { min-height: 260px; } .cap h3 { margin-top: 36px; } }
+  @media (max-width: 600px) { .caps { grid-template-columns: 1fr; } .cap { min-height: 0; } }
+
+  .prin { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--hair); margin-top: 30px; }
+  .prin li { padding: 40px 30px 10px 0; }
+  .prin li + li { padding-left: 30px; border-left: 1px solid var(--hair); }
+  .prin :global(h3) { font-size: clamp(36px, 1.6rem + 2vw, 54px); }
+  .prin p { color: var(--stone); font-size: 14.5px; margin-top: 18px; max-width: 340px; }
+  .note { margin-top: 28px; font-size: 10px; text-transform: none; letter-spacing: .02em; }
+  @media (max-width: 900px) {
+    .prin { grid-template-columns: 1fr; }
+    .prin li, .prin li + li { padding: 30px 0; border-left: 0; border-bottom: 1px solid var(--hair); }
+  }
+
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pc { border: 1px solid var(--hair); border-radius: var(--radius); padding: 26px; background: var(--carbon); }
+  .pc h3 { font-size: 24px; font-weight: 450; letter-spacing: -.025em; margin: 12px 0 10px; line-height: 1.15; }
+  .pc .b { font-size: 14px; color: var(--stone); }
+  .sec :global(.clientcase) { min-height: 180px; margin-top: 16px; }
+  @media (max-width: 1000px) { .proof { grid-template-columns: 1fr; } }
+
+  .rel-sec { padding-top: 80px; padding-bottom: 80px; }
+  .rel { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--hair); margin-top: 24px; }
+  .rel a { padding: 30px 30px 30px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--hair); height: 100%; }
+  .rel li + li a { padding-left: 30px; border-left: 1px solid var(--hair); }
+  .rel b { font-size: clamp(26px, 2.4vw, 36px); font-weight: 450; letter-spacing: -.035em; line-height: 1.1; }
+  @media (max-width: 900px) {
+    .rel { grid-template-columns: 1fr; }
+    .rel li + li a { padding-left: 0; border-left: 0; }
+    .rel a { padding: 24px 0; }
+  }
+</style>
