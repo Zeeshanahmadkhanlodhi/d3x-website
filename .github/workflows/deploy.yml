@@ -33,8 +33,8 @@ jobs:
         run: npm run build
         env:
           # Taken from the Pages configuration, so no host is hard-coded in the repo.
-          SITE_URL: ${{ steps.pages.outputs.origin }}
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          SITE_URL: https://dthreex.com
+          BASE_PATH: /
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
